@@ -1,0 +1,149 @@
+
+/* Main website */
+
+body {
+    background-color: #202020;
+    color: #f5f2eb;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Titles */
+
+h1 {
+    font-size: 60px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    text-align: center;
+    font-weight: normal;
+}
+
+/* Story panels */
+
+.comic {
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.panel {
+    margin-bottom: 40px;
+    animation: fadeIn 1.2s ease;
+}
+
+.panel img {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+    box-shadow: 0 5px 20px #00000060;
+}
+
+.panel p {
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: center;
+    padding: 10px 20px;
+}
+
+/* Internal dialogue */
+
+.reflection {
+    max-width: 750px;
+    margin: 40px auto;
+    font-size: 20px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Interactive choices */
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 30px auto 60px;
+}
+
+.choices a {
+    color: #f5f2eb;
+    text-decoration: none;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.choices img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 5px;
+    transition: box-shadow 0.3s ease;
+}
+
+.choices span {
+    display: block;
+    background-color: #404040;
+    padding: 15px;
+    margin-top: 10px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+/* Hover effects */
+
+.choices a:hover,
+.choices a:focus-visible {
+    transform: translateY(-8px);
+}
+
+.choices a:hover img {
+    box-shadow: 0 0 20px #ffffff60;
+}
+
+.choices a:hover span {
+    background-color: #666666;
+}
+
+/* Fade-in animation */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .choices {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
