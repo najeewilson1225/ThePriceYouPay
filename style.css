@@ -1,4 +1,4 @@
-
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap');
 /* Midnight Noir Color Palette */
 
 :root {
@@ -228,5 +228,90 @@ h2 {
     * {
         animation: none !important;
         transition: none !important;
+    }
+}
+/* Refined Interactive Story Typography */
+
+body {
+    font-family: 'Lora', Georgia, serif;
+}
+
+/* Cinematic Title */
+
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    color: var(--pearl);
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+}
+
+/* Story Narration */
+
+.panel p {
+    background-color: transparent;
+    color: var(--pearl);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+    padding: 12px 4px;
+    margin: 8px 0;
+    border: none;
+}
+
+/* Character's Internal Thoughts */
+
+.panel p:has(em) {
+    background-color: #B48C9E12;
+    color: var(--pearl);
+    border-left: 3px solid var(--mauve);
+    padding: 15px 20px;
+    font-style: italic;
+}
+
+/* Dramatic Decision Moment */
+
+.reflection {
+    background-color: transparent;
+    border: none;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 22px;
+    color: var(--pearl);
+    line-height: 1.8;
+    padding: 25px 15px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.reflection::before,
+.reflection::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 2px;
+    background-color: var(--gold);
+    margin: 20px auto;
+}
+
+/* Interactive Choice Typography */
+
+.choices span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Mobile Typography */
+
+@media (max-width: 600px) {
+    .panel p {
+        font-size: 16px;
+    }
+
+    .reflection {
+        font-size: 19px;
     }
 }
