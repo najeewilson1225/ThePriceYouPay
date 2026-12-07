@@ -1,120 +1,185 @@
 
-/* Main website */
+/* Midnight Noir Color Palette */
+
+:root {
+    --navy: #101C2B;
+    --violet: #57465F;
+    --mauve: #B48C9E;
+    --pearl: #E8DDE5;
+    --gold: #B8A47E;
+}
+
+/* Main Website */
 
 body {
-    background-color: #202020;
-    color: #f5f2eb;
+    background-color: var(--navy);
+    color: var(--pearl);
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 30px;
 }
 
-/* Titles */
+/* Title and Subtitle */
 
 h1 {
-    font-size: 60px;
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 70px);
     text-align: center;
     text-transform: uppercase;
     letter-spacing: 4px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 100px;
+    height: 2px;
+    background-color: var(--gold);
+    margin: 20px auto;
 }
 
 h2 {
     text-align: center;
     font-weight: normal;
+    letter-spacing: 2px;
+    color: var(--gold);
 }
 
-/* Story panels */
+/* Graphic Novel Layout */
 
 .comic {
-    max-width: 850px;
+    max-width: 1000px;
     margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
 }
 
 .panel {
-    margin-bottom: 40px;
+    min-width: 0;
+    margin-bottom: 15px;
     animation: fadeIn 1.2s ease;
 }
+
+/* Larger Dramatic Panels */
+
+.panel:first-child,
+.panel:nth-child(4),
+.panel:nth-child(5) {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto 20px;
+}
+
+/* Illustrations */
 
 .panel img {
     width: 100%;
     display: block;
-    border-radius: 4px;
-    box-shadow: 0 5px 20px #00000060;
+    border: 2px solid var(--gold);
+    box-sizing: border-box;
+    border-radius: 3px;
+    box-shadow: 0 8px 25px #00000060;
 }
+
+/* Graphic Novel Narration */
 
 .panel p {
-    font-size: 18px;
-    line-height: 1.6;
-    text-align: center;
-    padding: 10px 20px;
+    background-color: var(--pearl);
+    color: var(--navy);
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: left;
+    padding: 18px;
+    margin: 10px 0;
+    border-left: 5px solid var(--mauve);
 }
 
-/* Internal dialogue */
+/* Internal Thoughts */
 
 .reflection {
     max-width: 750px;
-    margin: 40px auto;
-    font-size: 20px;
-    line-height: 1.6;
+    margin: 50px auto;
+    padding: 25px;
+    background-color: var(--violet);
+    border-left: 4px solid var(--gold);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    line-height: 1.7;
     text-align: center;
+    box-sizing: border-box;
 }
 
-/* Interactive choices */
+/* Interactive Choices */
 
 .choices {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     max-width: 1000px;
-    margin: 30px auto 60px;
+    margin: 35px auto 60px;
 }
 
 .choices a {
-    color: #f5f2eb;
+    color: var(--pearl);
     text-decoration: none;
     text-align: center;
     transition: transform 0.3s ease;
+    min-width: 0;
 }
 
 .choices img {
     width: 100%;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 5px;
-    transition: box-shadow 0.3s ease;
+    border: 2px solid var(--violet);
+    box-sizing: border-box;
+    border-radius: 4px;
+    transition: all 0.3s ease;
 }
+
+/* Choice Buttons */
 
 .choices span {
     display: block;
-    background-color: #404040;
-    padding: 15px;
-    margin-top: 10px;
+    background-color: var(--violet);
+    color: var(--pearl);
+    border: 1px solid var(--mauve);
+    padding: 16px 8px;
+    margin-top: 12px;
     font-weight: bold;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
 }
 
-/* Hover effects */
+/* Gaming Hover Effects */
 
 .choices a:hover,
 .choices a:focus-visible {
     transform: translateY(-8px);
 }
 
-.choices a:hover img {
-    box-shadow: 0 0 20px #ffffff60;
+.choices a:hover img,
+.choices a:focus-visible img {
+    border-color: var(--mauve);
+    box-shadow: 0 0 25px #B48C9E80;
+    transform: scale(1.03);
 }
 
-.choices a:hover span {
-    background-color: #666666;
+.choices a:hover span,
+.choices a:focus-visible span {
+    background-color: var(--mauve);
+    color: var(--navy);
+    box-shadow: 0 0 15px #B48C9E60;
 }
 
-/* Fade-in animation */
+/* Fade-In Animation */
 
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(25px);
     }
 
     to {
@@ -123,23 +188,41 @@ h2 {
     }
 }
 
-/* Mobile layout */
+/* Scroll Reveal */
+
+@supports (animation-timeline: view()) {
+    .panel {
+        animation: fadeIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+    }
+}
+
+/* Mobile Layout */
 
 @media (max-width: 600px) {
     body {
         padding: 15px;
     }
 
-    h1 {
-        font-size: 36px;
+    .comic {
+        grid-template-columns: 1fr;
     }
 
     .choices {
         grid-template-columns: 1fr;
     }
+
+    h1 {
+        letter-spacing: 2px;
+    }
+
+    .reflection {
+        font-size: 18px;
+    }
 }
 
-/* Reduced motion accessibility */
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
     * {
