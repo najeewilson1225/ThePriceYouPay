@@ -358,3 +358,25 @@ body {
         transform: none;
     }
 }
+/* Opening tagline */
+
+.tagline {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--mauve);
+    text-align: center;
+    margin: 10px 20px 40px;
+}
+
+/* Ending numbers */
+
+.ending-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--mauve);
+    text-align: center;
+    margin: -10px 0 30px;
+}
